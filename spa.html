@@ -831,7 +831,7 @@ function screenWithdraw() {
 
 function screenReferrals() {
   const t = TIERS.find(x=>x.id===user.tier) || TIERS[0];
-  const ref = window.location.origin + window.location.pathname + '?ref=' + user.phone;
+  const ref = window.location.origin + 'index.html' + '?ref=' + user.phone;
   const isActive = isTierActive();
 
   return `
