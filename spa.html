@@ -3,493 +3,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FlutterFlow | Multiply Your Wealth</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>FlutterFlow | Dashboard</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: { orange: '#FF8C00', gold: '#FFD700' }
+      },
+      fontFamily: {
+        display: ['Fraunces', 'Georgia', 'serif'],
+        body: ['Plus Jakarta Sans', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      }
+    }
+  }
+}
+</script>
+
+<!-- Lucide -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
 <style>
   :root {
     --orange: #FF8C00;
-    --orange-dim: rgba(255,140,0,0.15);
     --gold: #FFD700;
-    --gold-dark: #B8860B;
     --black: #060606;
     --surface: #0f0f0f;
     --surface2: #161616;
-    --border: rgba(255,215,0,0.12);
-    --border-bright: rgba(255,215,0,0.35);
-    --text-muted: #666;
-    --text-dim: #999;
-    --bar-h: 68px;
+    --border: rgba(255,215,0,0.1);
+    --border-bright: rgba(255,215,0,0.3);
+    --muted: #555;
+    --dim: #888;
+    --bar-h: 70px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; }
 
   body {
     background: var(--black);
     color: #fff;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
     min-height: 100dvh;
-    position: relative;
   }
 
-  /* ── BG TEXTURE ── */
+  /* BG */
   body::before {
     content: '';
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,140,0,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 40% at 90% 110%, rgba(255,215,0,0.05) 0%, transparent 60%),
-      url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=60&w=800') center/cover no-repeat;
-    opacity: 0.18;
-    z-index: 0;
-    pointer-events: none;
+      radial-gradient(ellipse 70% 40% at 50% -5%, rgba(255,140,0,0.09) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 90% 100%, rgba(255,215,0,0.05) 0%, transparent 60%);
+    z-index: 0; pointer-events: none;
   }
+
+  /* Noise texture */
   body::after {
     content: '';
-    position: fixed;
-    inset: 0;
-    background: var(--black);
-    opacity: 0.82;
-    z-index: 0;
-    pointer-events: none;
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.2; pointer-events: none; z-index: 0;
   }
 
-  /* ── TICKER ── */
+  /* TICKER */
   #ticker-bar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 36px;
-    background: rgba(255,140,0,0.08);
-    border-bottom: 1px solid rgba(255,140,0,0.25);
-    overflow: hidden;
-    z-index: 100;
-    display: flex;
-    align-items: center;
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 34px;
+    background: rgba(255,140,0,0.07);
+    border-bottom: 1px solid rgba(255,140,0,0.2);
+    overflow: hidden; z-index: 100; display: flex; align-items: center;
+    backdrop-filter: blur(12px);
   }
   #ticker-inner {
-    display: inline-flex;
-    gap: 0;
-    white-space: nowrap;
+    display: inline-flex; white-space: nowrap;
     animation: ticker 40s linear infinite;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.03em;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--gold); letter-spacing: 0.03em;
   }
-  #ticker-inner span { padding: 0 32px; }
-  @keyframes ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+  #ticker-inner span { padding: 0 28px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  /* ── MAIN WRAPPER ── */
+  /* APP WRAPPER */
   #app {
-    position: relative;
-    z-index: 1;
+    position: relative; z-index: 1;
     min-height: 100dvh;
-    padding-top: 36px;
-    padding-bottom: calc(var(--bar-h) + 16px);
+    padding-top: 34px;
+    padding-bottom: calc(var(--bar-h) + 12px);
     max-width: 430px;
     margin: 0 auto;
   }
 
-  /* ── BOTTOM APP BAR ── */
+  /* BOTTOM BAR */
   #bottom-bar {
     display: none;
-    position: fixed;
-    bottom: 0; left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 430px;
     height: var(--bar-h);
-    background: rgba(10,10,10,0.96);
-    border-top: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(8,8,8,0.97);
+    border-top: 1px solid rgba(255,215,0,0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     z-index: 100;
-    align-items: center;
-    justify-content: space-around;
-    padding: 0 8px;
+    align-items: center; justify-content: space-around;
+    padding: 0 6px 4px;
   }
   .bar-btn {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 8px 4px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    border-radius: 12px;
-    transition: all 0.2s;
-    color: var(--text-muted);
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 6px 4px; border: none; background: none; cursor: pointer;
+    border-radius: 14px; transition: all 0.2s; color: #444;
   }
   .bar-btn.active { color: var(--orange); }
-  .bar-btn:active { transform: scale(0.92); }
-  .bar-btn svg { width: 22px; height: 22px; }
-  .bar-btn span { font-size: 9px; font-family: 'Syne', sans-serif; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-  .bar-btn.active span { color: var(--orange); }
+  .bar-btn:active { transform: scale(0.88); }
+  .bar-btn .bar-icon { width: 22px; height: 22px; }
+  .bar-btn .bar-label { font-size: 9px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .bar-btn.active .bar-label { color: var(--orange); }
   .bar-center {
-    flex: 0 0 64px;
-    width: 64px; height: 64px;
-    border-radius: 50%;
+    flex: 0 0 58px; width: 58px; height: 58px; border-radius: 50%;
     background: linear-gradient(135deg, var(--orange), var(--gold));
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 24px rgba(255,140,0,0.5);
-    margin-top: -20px;
+    box-shadow: 0 0 28px rgba(255,140,0,0.45);
+    margin-top: -18px; cursor: pointer; border: 3px solid var(--black);
     transition: all 0.2s;
-    cursor: pointer;
-    border: 3px solid var(--black);
   }
-  .bar-center:active { transform: scale(0.92); box-shadow: 0 0 12px rgba(255,140,0,0.3); }
-  .bar-center svg { width: 26px; height: 26px; color: #000; }
+  .bar-center:active { transform: scale(0.88); box-shadow: 0 0 12px rgba(255,140,0,0.3); }
 
-  /* ── SCREEN BASE ── */
-  .screen { animation: fadeUp 0.35s cubic-bezier(0.16,1,0.3,1) both; padding: 20px 16px; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* SCREEN */
+  .screen { animation: fadeUp 0.3s cubic-bezier(0.16,1,0.3,1) both; padding: 18px 14px; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.4;transform:scale(.8);} }
 
-  /* ── TYPOGRAPHY ── */
+  /* TYPOGRAPHY */
   .logotype {
-    font-size: 38px;
-    font-weight: 900;
-    letter-spacing: -1px;
+    font-family: 'Fraunces', serif; font-weight: 900; font-style: italic;
     background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--orange) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
   .screen-title {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 900;
     background: linear-gradient(90deg, var(--gold), var(--orange));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
-  .label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
-  /* ── CARD ── */
+  /* CARD */
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 14px;
-    position: relative;
-    overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 18px; margin-bottom: 12px;
+    position: relative; overflow: hidden;
   }
   .card-glow::before {
-    content: '';
-    position: absolute;
-    top: -40px; left: -40px; right: -40px;
-    height: 120px;
-    background: radial-gradient(ellipse, rgba(255,140,0,0.12) 0%, transparent 70%);
+    content: ''; position: absolute; top: -50px; left: -50px; right: -50px; height: 130px;
+    background: radial-gradient(ellipse, rgba(255,140,0,0.1) 0%, transparent 70%);
     pointer-events: none;
   }
 
-  /* ── HERO BALANCE CARD ── */
+  /* BALANCE CARD */
   .balance-card {
     background: linear-gradient(135deg, #1a0a00 0%, #0f0800 100%);
-    border: 1px solid rgba(255,140,0,0.4);
-    border-radius: 24px;
-    padding: 24px;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 8px 40px rgba(255,140,0,0.15);
+    border: 1px solid rgba(255,140,0,0.38); border-radius: 24px; padding: 22px;
+    margin-bottom: 14px; position: relative; overflow: hidden;
+    box-shadow: 0 8px 40px rgba(255,140,0,0.14);
   }
   .balance-card::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: -60px;
+    content: ''; position: absolute; top: -60px; right: -60px;
     width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(255,215,0,0.12), transparent 70%);
+    background: radial-gradient(circle, rgba(255,215,0,0.1), transparent 70%);
     pointer-events: none;
   }
   .balance-card::after {
-    content: '';
-    position: absolute;
-    bottom: -40px; left: -40px;
-    width: 160px; height: 160px;
-    background: radial-gradient(circle, rgba(255,140,0,0.08), transparent 70%);
+    content: ''; position: absolute; bottom: -40px; left: -40px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(255,140,0,0.06), transparent 70%);
     pointer-events: none;
   }
   .payout-amount {
-    font-size: 40px;
-    font-weight: 900;
-    letter-spacing: -2px;
+    font-family: 'Fraunces', serif; font-size: 44px; font-weight: 900;
     background: linear-gradient(135deg, var(--gold), var(--orange));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; letter-spacing: -2px;
   }
 
-  /* ── INPUTS ── */
+  /* INPUTS */
   .field {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 14px;
-    padding: 14px 16px;
-    color: #fff;
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    margin-bottom: 12px;
-    -webkit-appearance: none;
+    width: 100%; background: var(--surface2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 14px 16px; color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 500;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px; -webkit-appearance: none;
   }
-  .field:focus {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(255,140,0,0.12);
-  }
-  .field::placeholder { color: #444; }
+  .field:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,140,0,0.1); }
+  .field::placeholder { color: #333; }
 
-  /* ── BUTTONS ── */
+  /* BUTTONS */
   .btn {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 16px;
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    width: 100%; padding: 15px; border: none; border-radius: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .btn:active { transform: scale(0.97); }
+  .btn:active { transform: scale(0.96); }
   .btn-gold {
-    background: linear-gradient(90deg, var(--orange), var(--gold));
-    color: #000;
-    box-shadow: 0 4px 20px rgba(255,140,0,0.4);
+    background: linear-gradient(90deg, var(--orange), var(--gold)); color: #000;
+    box-shadow: 0 4px 20px rgba(255,140,0,0.38);
   }
-  .btn-gold:hover { box-shadow: 0 6px 30px rgba(255,140,0,0.6); }
-  .btn-outline {
-    background: transparent;
-    border: 1px solid var(--border-bright);
-    color: var(--gold);
+  .btn-gold:hover { box-shadow: 0 6px 30px rgba(255,140,0,0.55); }
+  .btn-outline { background: transparent; border: 1px solid var(--border-bright); color: var(--gold); }
+  .btn-ghost { background: rgba(255,255,255,0.04); color: var(--dim); font-size: 13px; }
+  .btn-danger { background: rgba(220,50,50,0.12); border: 1px solid rgba(220,50,50,0.25); color: #f87171; }
+  .btn:disabled { opacity: 0.38; cursor: not-allowed; transform: none !important; }
+  .btn-locked {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    color: #444; cursor: not-allowed; font-size: 13px;
   }
-  .btn-ghost {
-    background: rgba(255,255,255,0.05);
-    color: var(--text-dim);
-    font-size: 13px;
-  }
-  .btn-danger {
-    background: rgba(220,50,50,0.15);
-    border: 1px solid rgba(220,50,50,0.3);
-    color: #f87171;
-  }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
 
-  /* ── TIER PILL ── */
+  /* TIER ROW */
   .tier-row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 16px;
-    border-radius: 14px;
-    margin-bottom: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    transition: all 0.2s;
+    padding: 13px 14px; border-radius: 14px; margin-bottom: 7px;
+    border: 1px solid var(--border); background: var(--surface); transition: all 0.2s;
   }
-  .tier-row.done { border-color: rgba(34,197,94,0.2); opacity: 0.55; }
-  .tier-row.active {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 1px rgba(255,215,0,0.2), 0 4px 20px rgba(255,215,0,0.08);
-    background: rgba(255,215,0,0.04);
-  }
-  .tier-row.locked { opacity: 0.35; }
+  .tier-row.done { border-color: rgba(34,197,94,0.18); opacity: 0.5; }
+  .tier-row.active-tier { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(255,215,0,0.15), 0 4px 20px rgba(255,215,0,0.07); background: rgba(255,215,0,0.03); }
+  .tier-row.locked-tier { opacity: 0.3; }
 
-  /* ── PROGRESS BAR ── */
-  .prog-track {
-    height: 8px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 99px;
-    overflow: hidden;
-    margin: 8px 0;
-  }
-  .prog-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--orange), var(--gold));
-    border-radius: 99px;
-    transition: width 1s cubic-bezier(0.16,1,0.3,1);
-  }
+  /* PROGRESS */
+  .prog-track { height: 6px; background: rgba(255,255,255,0.05); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--gold)); border-radius: 99px; transition: width 1s cubic-bezier(0.16,1,0.3,1); }
 
-  /* ── DEPOSIT INFO BOX ── */
+  /* BANK BOX */
   .bank-box {
-    background: rgba(0,0,0,0.5);
-    border: 1px dashed rgba(255,215,0,0.3);
-    border-radius: 14px;
-    padding: 16px;
-    margin: 14px 0;
+    background: rgba(0,0,0,0.45); border: 1px dashed rgba(255,215,0,0.25);
+    border-radius: 14px; padding: 16px; margin: 12px 0;
   }
-  .bank-acct {
-    font-family: 'DM Mono', monospace;
-    font-size: 26px;
-    font-weight: 500;
-    color: var(--gold);
-    letter-spacing: 2px;
-    margin: 4px 0;
-  }
+
+  /* COPY BTN */
   .copy-btn {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: rgba(255,140,0,0.12);
-    border: 1px solid rgba(255,140,0,0.3);
-    color: var(--orange);
-    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,140,0,0.1); border: 1px solid rgba(255,140,0,0.25);
+    color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: all 0.2s;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
   }
-  .copy-btn:active { transform: scale(0.93); }
+  .copy-btn:active { transform: scale(0.92); }
 
-  /* ── BADGE ── */
-  .badge {
-    font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 3px 8px; border-radius: 99px;
-  }
-  .badge-active { background: rgba(255,215,0,0.15); color: var(--gold); }
-  .badge-pending { background: rgba(234,179,8,0.12); color: #fbbf24; }
-  .badge-done { background: rgba(34,197,94,0.12); color: #4ade80; }
-  .badge-locked { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+  /* BADGES */
+  .badge { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; }
+  .badge-active { background: rgba(255,215,0,0.13); color: var(--gold); }
+  .badge-pending { background: rgba(234,179,8,0.1); color: #fbbf24; }
+  .badge-done { background: rgba(34,197,94,0.1); color: #4ade80; }
+  .badge-locked { background: rgba(255,255,255,0.05); color: var(--muted); }
 
-  /* ── TOAST ── */
+  /* TOAST */
   #toast {
-    position: fixed;
-    bottom: calc(var(--bar-h) + 16px);
-    left: 50%; transform: translateX(-50%) translateY(20px);
-    background: rgba(20,20,20,0.96);
-    border: 1px solid rgba(255,140,0,0.4);
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 99px;
-    font-size: 13px; font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
-    z-index: 200;
-    pointer-events: none;
-    backdrop-filter: blur(16px);
-    max-width: 90vw;
-    text-align: center;
+    position: fixed; bottom: calc(var(--bar-h) + 14px); left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(14,14,14,0.97); border: 1px solid rgba(255,140,0,0.35);
+    color: #fff; padding: 11px 22px; border-radius: 99px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    opacity: 0; transition: all 0.28s cubic-bezier(0.16,1,0.3,1); z-index: 200;
+    pointer-events: none; backdrop-filter: blur(16px); max-width: 92vw; text-align: center;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  #toast.error { border-color: rgba(239,68,68,0.5); }
-  #toast.success { border-color: rgba(34,197,94,0.5); }
+  #toast.error { border-color: rgba(239,68,68,0.4); }
+  #toast.success { border-color: rgba(34,197,94,0.4); }
 
-  /* ── SPINNER ── */
+  /* SPINNER */
   .spinner {
-    width: 44px; height: 44px;
-    border: 3px solid rgba(255,140,0,0.15);
-    border-top-color: var(--orange);
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    margin: 60px auto;
+    width: 40px; height: 40px; border: 2.5px solid rgba(255,140,0,0.12); border-top-color: var(--orange);
+    border-radius: 50%; animation: spin 0.7s linear infinite; margin: 60px auto;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ── DIVIDER ── */
-  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
 
-  /* ── SECTION TITLE ── */
+  /* SECTION TITLE */
   .section-title {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
   }
   .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  /* ── ADMIN ── */
-  .admin-card {
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 14px;
-    margin-bottom: 10px;
-    font-size: 13px;
-  }
-  .admin-card.pending { border-left: 3px solid #fbbf24; }
-  .admin-card.active { border-left: 3px solid #4ade80; }
-
-  /* ── STAT GRID ── */
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .stat-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-  }
-  .stat-val { font-size: 22px; font-weight: 800; color: var(--gold); }
-  .stat-label { font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
-
-  /* ── WITHDRAWAL STATUS ── */
-  .wd-locked {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-  }
-  .lock-icon { font-size: 36px; margin-bottom: 8px; }
-
-  /* ── STEP ── */
-  .step {
-    display: flex; gap: 14px; align-items: flex-start;
-    padding: 14px 0; border-bottom: 1px solid var(--border);
-  }
+  /* STEP */
+  .step { display: flex; gap: 13px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid var(--border); }
   .step:last-child { border-bottom: none; }
   .step-num {
-    width: 28px; height: 28px; border-radius: 50%;
+    width: 26px; height: 26px; border-radius: 50%;
     background: linear-gradient(135deg, var(--orange), var(--gold));
-    color: #000; font-size: 12px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
+    color: #000; font-size: 11px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .step-text { font-size: 13px; color: #ccc; line-height: 1.5; }
+  .step-text { font-size: 13px; color: #aaa; line-height: 1.55; }
   .step-text strong { color: #fff; }
 
-  /* profile header */
-  .profile-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 16px 0;
-    margin-bottom: 4px;
-  }
+  /* AVATAR */
   .avatar {
     width: 38px; height: 38px; border-radius: 50%;
     background: linear-gradient(135deg, var(--orange), var(--gold));
     display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 16px; color: #000;
-    flex-shrink: 0;
+    font-weight: 900; font-size: 16px; color: #000; flex-shrink: 0;
   }
 
-  /* scrollable but no scrollbar */
-  ::-webkit-scrollbar { display: none; }
-  * { scrollbar-width: none; }
+  /* STAT BOX */
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .stat-val { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
 
-  @media (min-width: 431px) {
-    #bottom-bar { border-radius: 24px 24px 0 0; }
+  /* ADMIN */
+  .admin-card { border-radius: 14px; border: 1px solid var(--border); background: var(--surface); padding: 14px; margin-bottom: 8px; font-size: 13px; }
+  .admin-card.pending { border-left: 3px solid #fbbf24; }
+  .admin-card.active-status { border-left: 3px solid #4ade80; }
+
+  /* WITHDRAWAL LOCKED */
+  .wd-locked { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 18px; padding: 24px; text-align: center; }
+
+  /* LOCK OVERLAY for referral card */
+  .ref-locked-overlay {
+    position: absolute; inset: 0; border-radius: 20px;
+    background: rgba(6,6,6,0.82); backdrop-filter: blur(6px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; z-index: 10;
   }
+
+  @media (min-width: 431px) { #bottom-bar { border-radius: 20px 20px 0 0; } }
 </style>
 </head>
 <body>
 
 <!-- TICKER -->
-<div id="ticker-bar">
-  <div id="ticker-inner"></div>
-</div>
+<div id="ticker-bar"><div id="ticker-inner"></div></div>
 
 <!-- MAIN -->
 <div id="app"></div>
@@ -497,33 +355,24 @@
 <!-- BOTTOM BAR -->
 <nav id="bottom-bar">
   <button class="bar-btn" id="bar-home" onclick="navigate('dashboard')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-    </svg>
-    <span>Home</span>
+    <svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="bar-label">Home</span>
   </button>
   <button class="bar-btn" id="bar-deposit" onclick="navigate('deposit')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 5v14M5 12l7 7 7-7"/>
-    </svg>
-    <span>Deposit</span>
+    <svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span class="bar-label">Deposit</span>
   </button>
+  <!-- Center FAB -->
   <div class="bar-center" id="bar-ref" onclick="navigate('referrals')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
-    </svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
   </div>
   <button class="bar-btn" id="bar-withdraw" onclick="navigate('withdraw')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 19V5M5 12l7-7 7 7"/>
-    </svg>
-    <span>Withdraw</span>
+    <svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span class="bar-label">Withdraw</span>
   </button>
   <button class="bar-btn" id="bar-profile" onclick="navigate('profile')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
-    </svg>
-    <span>Profile</span>
+    <svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="bar-label">Profile</span>
   </button>
 </nav>
 
@@ -536,19 +385,20 @@
 // ============================================================
 const API_URL = "https://script.google.com/macros/s/AKfycbxPXOf-Kr9LHHkZfCfGVnFggYLBebO5MVOwPQ7EX4u7yewmKXBoTAUrlJqeXyOlq644IQ/exec";
 const BANK = { bank: "Indulge MFB", account: "9907617827", name: "FlutterFlow FLW" };
-const TIERS = Array.from({length:10},(_,i)=>({
-  id: i+1,
-  cost: 800 * Math.pow(2,i),
-  payout: 4200 * Math.pow(2,i)
-}));
-const ADMIN_HASH = "FF_ADMIN_2024"; // kept client-side consistent with backend
+const TIERS = Array.from({length:10},(_,i)=>({ id:i+1, cost:800*Math.pow(2,i), payout:4200*Math.pow(2,i) }));
+
+/* ─────────────────────────────────────────────
+   REFERRAL PASSTHROUGH — Standardized
+   Single canonical localStorage key: ff_referral_code
+   Reads ?ref= from URL, falls back to storage.
+───────────────────────────────────────────── */
+const FF_REF_KEY = 'ff_referral_code';
 
 // ============================================================
 //  STATE
 // ============================================================
 let user = null;
 let currentScreen = 'login';
-
 try { user = JSON.parse(localStorage.getItem('ff_user')) || null; } catch(e){}
 
 // ============================================================
@@ -556,20 +406,14 @@ try { user = JSON.parse(localStorage.getItem('ff_user')) || null; } catch(e){}
 // ============================================================
 (function setupTicker(){
   const msgs = [
-    "***5210 just deposited 1,600 NGN",
-    "***9907 just withdrew 4,200 NGN",
-    "***1124 just activated Tier 3",
-    "***8842 just earned 8,400 NGN",
-    "***3301 just referred their 9th member",
-    "***7755 just unlocked Tier 2",
-    "***4490 just withdrew 16,800 NGN",
-    "***2283 joined via referral",
-    "***6671 just activated Tier 5",
-    "***9034 just earned 67,200 NGN"
+    "***5210 just deposited 1,600 NGN", "***9907 just withdrew 4,200 NGN",
+    "***1124 just activated Tier 3",    "***8842 just earned 8,400 NGN",
+    "***3301 referred their 9th member","***7755 just unlocked Tier 2",
+    "***4490 just withdrew 16,800 NGN", "***2283 joined via referral",
+    "***6671 just activated Tier 5",    "***9034 just earned 67,200 NGN"
   ];
   const doubled = [...msgs, ...msgs];
-  const el = document.getElementById('ticker-inner');
-  el.innerHTML = doubled.map(m=>`<span>★ ${m}</span>`).join('');
+  document.getElementById('ticker-inner').innerHTML = doubled.map(m=>`<span>★ ${m}</span>`).join('');
 })();
 
 // ============================================================
@@ -585,14 +429,12 @@ function render(screen) {
   const app = document.getElementById('app');
   const bar = document.getElementById('bottom-bar');
 
-  // Show/hide bottom bar
   if (user && !['login','signup'].includes(screen)) {
     bar.style.display = 'flex';
   } else {
     bar.style.display = 'none';
   }
 
-  // Update active bar button
   ['home','deposit','withdraw','profile'].forEach(k=>{
     const btn = document.getElementById('bar-'+k);
     if(btn) btn.classList.remove('active');
@@ -601,7 +443,6 @@ function render(screen) {
   if(map[screen]) { const b = document.getElementById('bar-'+map[screen]); if(b) b.classList.add('active'); }
 
   app.innerHTML = '<div class="spinner"></div>';
-
   setTimeout(()=>{
     switch(screen){
       case 'login':      app.innerHTML = screenLogin(); break;
@@ -614,132 +455,151 @@ function render(screen) {
       case 'admin':      app.innerHTML = screenAdmin(); break;
       default:           app.innerHTML = screenDashboard();
     }
-  }, 180);
+    lucide.createIcons();
+  }, 160);
+}
+
+// ============================================================
+//  HELPER — is user's tier active (paid)?
+// ============================================================
+function isTierActive() {
+  return user && user.status === 'active';
 }
 
 // ============================================================
 //  SCREENS
 // ============================================================
-
 function screenLogin() {
   return `
-  <div class="screen" style="padding-top:40px">
-    <div style="text-align:center;margin-bottom:32px">
-      <div class="logotype">FLUTTERFLOW</div>
-      <p style="color:var(--text-muted);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;margin-top:6px">The James Architecture Protocol</p>
+  <div class="screen" style="padding-top:44px">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="logotype" style="font-size:40px;letter-spacing:-1px">FlutterFlow</div>
+      <p style="color:var(--muted);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;margin-top:8px">The James Architecture Protocol</p>
     </div>
-    <div class="card card-glow" style="margin-bottom:12px">
-      <p class="label" style="margin-bottom:16px">Welcome Back</p>
+    <div class="card card-glow" style="margin-bottom:10px">
+      <p class="label" style="margin-bottom:18px;display:flex;align-items:center;gap:6px">
+        <i data-lucide="log-in" style="width:13px;height:13px;color:var(--orange)"></i>
+        Welcome Back
+      </p>
       <input class="field" id="l-phone" type="tel" placeholder="Phone Number" autocomplete="tel">
       <input class="field" id="l-pass" type="password" placeholder="Password" autocomplete="current-password">
-      <button class="btn btn-gold" style="margin-top:4px" onclick="doLogin()">Login</button>
+      <button class="btn btn-gold" style="margin-top:4px" onclick="doLogin()">
+        <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        Login
+      </button>
     </div>
-    <p style="text-align:center;font-size:13px;color:var(--text-muted)">
-      New here? <a href="javascript:render('signup')" style="color:var(--orange);font-weight:700;text-decoration:none">Join the Flow</a>
+    <p style="text-align:center;font-size:13px;color:var(--muted)">
+      New here? <a href="javascript:render('signup')" style="color:var(--orange);font-weight:700;text-decoration:none">Join the Flow →</a>
     </p>
   </div>`;
 }
 
 function screenSignup() {
-  const ref = localStorage.getItem('ff_temp_ref') || '';
+  const ref = localStorage.getItem(FF_REF_KEY) || '';
   return `
-  <div class="screen" style="padding-top:30px">
+  <div class="screen" style="padding-top:32px">
     <div style="text-align:center;margin-bottom:28px">
-      <div class="logotype" style="font-size:30px">JOIN THE FLOW</div>
-      <p style="color:var(--text-muted);font-size:12px;margin-top:6px">Start multiplying your wealth today</p>
+      <div class="logotype" style="font-size:32px">Join the Flow</div>
+      <p style="color:var(--muted);font-size:12px;margin-top:6px">Start multiplying your wealth today</p>
     </div>
     <div class="card">
-      <p class="label" style="margin-bottom:16px">Create Account</p>
+      <p class="label" style="margin-bottom:16px;display:flex;align-items:center;gap:6px">
+        <i data-lucide="user-plus" style="width:12px;height:12px;color:var(--orange)"></i>
+        Create Account
+      </p>
       <input class="field" id="r-name" type="text" placeholder="Full Name" autocomplete="name">
       <input class="field" id="r-phone" type="tel" placeholder="Phone Number" autocomplete="tel">
       <input class="field" id="r-pass" type="password" placeholder="Create Password">
       <input class="field" id="r-ref" type="tel" placeholder="Referral Phone (Optional)" value="${ref}" style="margin-bottom:4px">
-      <button class="btn btn-gold" style="margin-top:8px" onclick="doSignup()">Create Account</button>
+      <button class="btn btn-gold" style="margin-top:8px" onclick="doSignup()">
+        <i data-lucide="sparkles" style="width:15px;height:15px"></i>
+        Create Account
+      </button>
     </div>
-    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:12px">
-      <a href="javascript:render('login')" style="color:var(--text-dim);text-decoration:none">← Back to Login</a>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:10px">
+      <a href="javascript:render('login')" style="color:var(--dim);text-decoration:none">← Back to Login</a>
     </p>
   </div>`;
 }
 
 function screenDashboard() {
   const t = TIERS.find(x=>x.id===user.tier) || TIERS[0];
-  const pct = Math.min((user.referrals/9)*100, 100);
+  const pct = Math.min((user.referrals/9)*100,100);
   const canWd = user.referrals >= 9;
+  const isActive = isTierActive();
 
   return `
   <div class="screen">
-    <div class="profile-header">
+    <!-- HEADER -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 0 14px">
       <div style="display:flex;align-items:center;gap:10px">
         <div class="avatar">${(user.name||'?')[0].toUpperCase()}</div>
         <div>
-          <div class="label">Welcome back</div>
-          <div style="font-weight:800;font-size:15px">${user.name}</div>
+          <p class="label" style="margin-bottom:2px">Welcome back</p>
+          <p style="font-weight:800;font-size:15px">${user.name.split(' ')[0]}</p>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        ${user.status==='pending_approval'?`<span class="badge badge-pending">Pending</span>`:''}
-        ${user.status==='active'?`<span class="badge badge-active">Active</span>`:''}
-        ${user.status==='inactive'?`<span class="badge badge-locked">Inactive</span>`:''}
+      <div style="display:flex;align-items:center;gap:6px">
+        ${user.status==='pending_approval'?`<span class="badge badge-pending"><i data-lucide="clock" style="width:9px;height:9px;display:inline-block;vertical-align:middle;margin-right:3px"></i>Pending</span>`:''}
+        ${user.status==='active'?`<span class="badge badge-active"><i data-lucide="check-circle" style="width:9px;height:9px;display:inline-block;vertical-align:middle;margin-right:3px"></i>Active</span>`:''}
+        ${user.status==='inactive'?`<span class="badge badge-locked"><i data-lucide="lock" style="width:9px;height:9px;display:inline-block;vertical-align:middle;margin-right:3px"></i>Inactive</span>`:''}
       </div>
     </div>
 
-    <div style="padding:0 16px">
-      <!-- BALANCE CARD -->
-      <div class="balance-card" style="margin-top:16px">
-        <div class="label" style="color:rgba(255,215,0,0.6);margin-bottom:6px">Potential Payout · Tier ${user.tier}</div>
-        <div class="payout-amount">₦${t.payout.toLocaleString()}</div>
-        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end">
+    <!-- BALANCE CARD -->
+    <div class="balance-card">
+      <p class="label" style="color:rgba(255,215,0,0.55);margin-bottom:6px">Potential Payout · Tier ${user.tier}</p>
+      <div class="payout-amount">₦${t.payout.toLocaleString()}</div>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end">
+        <div>
+          <p class="label">Referrals</p>
+          <p style="font-size:22px;font-weight:900;color:#fff;margin-top:2px">${user.referrals}<span style="color:var(--muted);font-size:14px"> / 9</span></p>
+        </div>
+        <div style="text-align:right">
+          <p class="label">Invested</p>
+          <p style="font-size:16px;font-weight:700;color:var(--orange);margin-top:2px">₦${t.cost.toLocaleString()}</p>
+        </div>
+      </div>
+      <div class="prog-track" style="margin-top:12px">
+        <div class="prog-fill" style="width:${pct}%"></div>
+      </div>
+      <p style="font-size:10px;color:rgba(255,215,0,0.45);text-align:right;margin-top:4px">${user.referrals}/9 referrals to unlock payout</p>
+    </div>
+
+    <!-- STATUS ACTIONS -->
+    ${getDashboardActions(t)}
+
+    <!-- QUICK STATS -->
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-val">Tier ${user.tier}</div>
+        <div class="stat-label">Current Level</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">${9-Math.min(user.referrals,9)}</div>
+        <div class="stat-label">Refs Remaining</div>
+      </div>
+    </div>
+
+    <!-- TIER LADDER -->
+    <div class="section-title">Progression Ladder</div>
+    <div style="margin-bottom:80px">
+      ${TIERS.map(t=>{
+        const cls = t.id < user.tier ? 'done' : t.id === user.tier ? 'active-tier' : 'locked-tier';
+        const badge = t.id < user.tier
+          ? '<span class="badge badge-done">Done</span>'
+          : t.id === user.tier
+            ? `<span class="badge badge-active" style="animation:pulseDot 2s infinite">Active</span>`
+            : '<span style="font-size:13px;color:var(--muted)">🔒</span>';
+        return `
+        <div class="tier-row ${cls}">
           <div>
-            <div class="label">Referrals</div>
-            <div style="font-size:20px;font-weight:900;color:#fff">${user.referrals}<span style="color:var(--text-muted);font-size:14px"> / 9</span></div>
+            <p class="label">Tier ${t.id}</p>
+            <p style="font-size:14px;font-weight:700;color:var(--orange);margin-top:2px;font-family:'JetBrains Mono',monospace">₦${t.cost.toLocaleString()} → ₦${t.payout.toLocaleString()}</p>
           </div>
-          <div style="text-align:right">
-            <div class="label">Cost Paid</div>
-            <div style="font-size:16px;font-weight:700;color:var(--orange)">₦${t.cost.toLocaleString()}</div>
-          </div>
-        </div>
-        <div class="prog-track" style="margin-top:14px">
-          <div class="prog-fill" style="width:${pct}%"></div>
-        </div>
-        <div style="font-size:10px;color:rgba(255,215,0,0.5);text-align:right;margin-top:4px">${user.referrals}/9 referrals to unlock payout</div>
-      </div>
-
-      <!-- STATUS ACTIONS -->
-      ${getDashboardActions(t)}
-
-      <!-- QUICK STATS -->
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="stat-val">Tier ${user.tier}</div>
-          <div class="stat-label">Current Level</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val">${9 - Math.min(user.referrals,9)}</div>
-          <div class="stat-label">Refs Remaining</div>
-        </div>
-      </div>
-
-      <!-- TIER LADDER -->
-      <div class="section-title">Progression Ladder</div>
-      <div style="margin-bottom:80px">
-        ${TIERS.map(t=>{
-          const cls = t.id < user.tier ? 'done' : t.id === user.tier ? 'active' : 'locked';
-          const badge = t.id < user.tier
-            ? '<span class="badge badge-done">Done</span>'
-            : t.id === user.tier
-              ? '<span class="badge badge-active" style="animation:pulse 2s infinite">Active</span>'
-              : '<span style="font-size:14px">🔒</span>';
-          return `
-          <div class="tier-row ${cls}">
-            <div>
-              <div class="label">Tier ${t.id}</div>
-              <div style="font-size:14px;font-weight:700;color:var(--orange);margin-top:2px">₦${t.cost.toLocaleString()} <span style="color:var(--text-muted)">→</span> ₦${t.payout.toLocaleString()}</div>
-            </div>
-            ${badge}
-          </div>`;
-        }).join('')}
-      </div>
+          ${badge}
+        </div>`;
+      }).join('')}
     </div>
   </div>`;
 }
@@ -747,47 +607,57 @@ function screenDashboard() {
 function getDashboardActions(tier) {
   if (user.status === 'inactive') {
     return `
-    <div class="card" style="border-color:rgba(255,140,0,0.35)">
-      <p style="font-size:13px;font-weight:700;color:var(--orange);margin-bottom:6px">⚡ Activation Required</p>
-      <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px">Deposit ₦${tier.cost.toLocaleString()} to activate Tier ${user.tier}</p>
-      <button class="btn btn-gold" onclick="navigate('deposit')">Make Deposit</button>
+    <div class="card" style="border-color:rgba(255,140,0,0.3);margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:36px;height:36px;border-radius:12px;background:rgba(255,140,0,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="zap" style="width:18px;height:18px;color:var(--orange)"></i>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:var(--orange)">Activation Required</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:1px">Deposit ₦${tier.cost.toLocaleString()} to activate Tier ${user.tier}</p>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="navigate('deposit')">
+        <i data-lucide="banknote" style="width:15px;height:15px"></i>
+        Make Deposit
+      </button>
     </div>`;
   }
   if (user.status === 'pending_approval') {
     return `
-    <div class="card" style="border-color:rgba(250,204,21,0.3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:10px;height:10px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;flex-shrink:0;animation:pulse 2s infinite"></div>
+    <div class="card" style="border-color:rgba(250,204,21,0.25);margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:10px;height:10px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;flex-shrink:0;animation:pulseDot 2s infinite"></div>
         <div>
           <p style="font-size:13px;font-weight:700;color:#fbbf24">Verification in Progress</p>
-          <p style="font-size:12px;color:var(--text-muted);margin-top:2px">Admin is reviewing your payment. Usually within 1–2 hours.</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px">Admin is reviewing your payment. Usually within 1–2 hours.</p>
         </div>
       </div>
     </div>`;
   }
-  // active
+  // active — referral sharing IS unlocked
   const canWd = user.referrals >= 9;
   return `
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <div>
         <p style="font-size:13px;font-weight:700;color:#fff">Referral Progress</p>
-        <p style="font-size:11px;color:var(--text-muted)">Share your link to earn</p>
+        <p style="font-size:11px;color:var(--muted)">Share your link to earn</p>
       </div>
       <button class="copy-btn" onclick="copyRef()">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        Copy Link
+        <i data-lucide="copy" style="width:11px;height:11px"></i>
+        Copy
       </button>
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:10px">
+    <div style="display:flex;gap:5px;margin-bottom:8px">
       ${Array.from({length:9},(_,i)=>`
-        <div style="flex:1;height:6px;border-radius:99px;background:${i < user.referrals ? 'linear-gradient(90deg,var(--orange),var(--gold))' : 'rgba(255,255,255,0.06)'}"></div>
+        <div style="flex:1;height:5px;border-radius:99px;background:${i<user.referrals?'linear-gradient(90deg,var(--orange),var(--gold))':'rgba(255,255,255,0.05)'}"></div>
       `).join('')}
     </div>
-    <div style="font-size:11px;color:var(--text-muted);text-align:right;margin-bottom:12px">${user.referrals}/9 referrals</div>
+    <p style="font-size:11px;color:var(--muted);text-align:right;margin-bottom:12px">${user.referrals}/9 referrals</p>
     ${canWd
-      ? `<button class="btn btn-gold" onclick="navigate('withdraw')">Unlock Payout ₦${TIERS.find(x=>x.id===user.tier)?.payout.toLocaleString()}</button>`
-      : `<button class="btn btn-outline" onclick="copyRef()">Share Referral Link</button>`
+      ? `<button class="btn btn-gold" onclick="navigate('withdraw')"><i data-lucide="wallet" style="width:15px;height:15px"></i>Unlock Payout ₦${TIERS.find(x=>x.id===user.tier)?.payout.toLocaleString()}</button>`
+      : `<button class="btn btn-outline" onclick="copyRef()"><i data-lucide="share-2" style="width:15px;height:15px"></i>Share Referral Link</button>`
     }
   </div>`;
 }
@@ -799,80 +669,80 @@ function screenDeposit() {
 
   return `
   <div class="screen">
-    <div style="padding:0 0 8px">
+    <div style="margin-bottom:18px">
       <div class="screen-title">Deposit</div>
-      <p style="font-size:13px;color:var(--text-muted);margin-top:4px">Fund your tier to start earning</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:3px">Fund your tier to start earning</p>
     </div>
 
     ${isPending ? `
-    <div class="card" style="border-color:rgba(250,204,21,0.3)">
+    <div class="card" style="border-color:rgba(250,204,21,0.25);margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:10px;height:10px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite;flex-shrink:0"></div>
+        <div style="width:9px;height:9px;border-radius:50%;background:#fbbf24;animation:pulseDot 2s infinite;flex-shrink:0"></div>
         <div>
           <p style="font-weight:700;color:#fbbf24;font-size:13px">Payment Under Review</p>
-          <p style="font-size:12px;color:var(--text-muted);margin-top:2px">Your deposit is being verified. Check back soon.</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px">Your deposit is being verified. Check back soon.</p>
         </div>
       </div>
     </div>` : ''}
 
     ${isActive ? `
-    <div class="card" style="border-color:rgba(34,197,94,0.3)">
-      <p style="font-weight:700;color:#4ade80;font-size:13px">✓ Tier ${user.tier} Already Active</p>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:4px">Focus on referring 9 users to unlock your payout.</p>
+    <div class="card" style="border-color:rgba(34,197,94,0.25);margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <i data-lucide="check-circle-2" style="width:18px;height:18px;color:#4ade80;flex-shrink:0"></i>
+        <div>
+          <p style="font-weight:700;color:#4ade80;font-size:13px">Tier ${user.tier} Already Active</p>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px">Focus on referring 9 users to unlock your payout.</p>
+        </div>
+      </div>
       <button class="btn btn-ghost" style="margin-top:12px" onclick="navigate('referrals')">View Referrals</button>
     </div>` : ''}
 
     <!-- AMOUNT DUE -->
     <div class="card card-glow">
-      <div class="label" style="margin-bottom:8px">Amount Due · Tier ${user.tier}</div>
-      <div style="font-size:38px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px">₦${t.cost.toLocaleString()}</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:6px">Pay exactly this amount to activate</p>
+      <p class="label" style="margin-bottom:8px">Amount Due · Tier ${user.tier}</p>
+      <div style="font-family:'Fraunces',serif;font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-2px;line-height:1">₦${t.cost.toLocaleString()}</div>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px">Pay exactly this amount to activate</p>
     </div>
 
     <!-- BANK DETAILS -->
     <div class="section-title">Payment Details</div>
     <div class="card">
-      <p class="label" style="margin-bottom:10px">Transfer To</p>
+      <p class="label" style="margin-bottom:10px;display:flex;align-items:center;gap:5px">
+        <i data-lucide="building-2" style="width:11px;height:11px;color:var(--orange)"></i>
+        Transfer To
+      </p>
       <div class="bank-box">
         <p class="label">${BANK.bank}</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px">
-          <div class="bank-acct">${BANK.account}</div>
-          <button class="copy-btn" onclick="copyAcct()">Copy</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:500;color:var(--gold);letter-spacing:2px">${BANK.account}</div>
+          <button class="copy-btn" onclick="copyAcct()">
+            <i data-lucide="copy" style="width:10px;height:10px"></i>
+            Copy
+          </button>
         </div>
-        <p style="font-size:12px;color:var(--text-dim)">${BANK.name}</p>
+        <p style="font-size:12px;color:var(--dim)">${BANK.name}</p>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;padding:10px;background:rgba(255,140,0,0.05);border-radius:10px;border:1px solid rgba(255,140,0,0.1)">
-        ⚠️ Transfer <strong style="color:var(--orange)">exactly ₦${t.cost.toLocaleString()}</strong> from your registered phone number's bank account. Use your phone number as the narration.
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;padding:12px;background:rgba(255,140,0,0.04);border-radius:12px;border:1px solid rgba(255,140,0,0.1);display:flex;gap:8px;align-items:flex-start">
+        <i data-lucide="alert-triangle" style="width:14px;height:14px;color:var(--orange);flex-shrink:0;margin-top:1px"></i>
+        <span>Transfer <strong style="color:var(--orange)">exactly ₦${t.cost.toLocaleString()}</strong> from your registered phone number's bank account. Use your phone number as narration.</span>
       </div>
     </div>
 
     <!-- HOW IT WORKS -->
     <div class="section-title">How It Works</div>
     <div class="card" style="margin-bottom:8px">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-text">Transfer <strong>₦${t.cost.toLocaleString()}</strong> to the account above</div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-text">Tap <strong>"I Have Paid"</strong> below to notify admin</div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-text">Admin verifies and <strong>activates your tier</strong> within 1–2 hours</div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-text">Share your referral link and <strong>earn ₦${t.payout.toLocaleString()}</strong> with 9 referrals</div>
-      </div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Transfer <strong>₦${t.cost.toLocaleString()}</strong> to the account above</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Tap <strong>"I Have Paid"</strong> below to notify admin</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Admin verifies and <strong>activates your tier</strong> within 1–2 hours</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Share your referral link and <strong>earn ₦${t.payout.toLocaleString()}</strong> with 9 referrals</div></div>
     </div>
 
     ${!isPending && !isActive ? `
     <button class="btn btn-gold" style="margin:4px 0 8px" onclick="confirmPaid(${t.cost})">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <i data-lucide="check" style="width:16px;height:16px"></i>
       I Have Paid — ₦${t.cost.toLocaleString()}
     </button>
-    <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-bottom:80px">Only click after completing your transfer</p>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:80px">Only tap after completing your bank transfer</p>
     ` : '<div style="height:80px"></div>'}
   </div>`;
 }
@@ -880,27 +750,26 @@ function screenDeposit() {
 function screenWithdraw() {
   const t = TIERS.find(x=>x.id===user.tier) || TIERS[0];
   const canWd = user.referrals >= 9 && user.status === 'active';
-  const pct = Math.min((user.referrals/9)*100, 100);
+  const pct = Math.min((user.referrals/9)*100,100);
 
   return `
   <div class="screen">
-    <div style="padding:0 0 8px">
+    <div style="margin-bottom:18px">
       <div class="screen-title">Withdrawal</div>
-      <p style="font-size:13px;color:var(--text-muted);margin-top:4px">Claim your earned payout</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:3px">Claim your earned payout</p>
     </div>
 
-    <!-- PAYOUT AMOUNT -->
-    <div class="balance-card" style="margin-top:8px">
-      <div class="label" style="color:rgba(255,215,0,0.6);margin-bottom:6px">Your Payout · Tier ${user.tier}</div>
+    <div class="balance-card" style="margin-top:4px">
+      <p class="label" style="color:rgba(255,215,0,0.55);margin-bottom:6px">Your Payout · Tier ${user.tier}</p>
       <div class="payout-amount">₦${t.payout.toLocaleString()}</div>
       <div style="margin-top:14px;display:flex;justify-content:space-between">
         <div>
-          <div class="label">Referrals</div>
-          <div style="font-size:20px;font-weight:900">${user.referrals}<span style="color:var(--text-muted);font-size:14px">/9</span></div>
+          <p class="label">Referrals</p>
+          <p style="font-size:20px;font-weight:900;margin-top:2px">${user.referrals}<span style="color:var(--muted);font-size:13px">/9</span></p>
         </div>
         <div style="text-align:right">
-          <div class="label">Status</div>
-          <div style="font-size:14px;font-weight:700;color:${canWd?'#4ade80':'var(--orange)'}">${canWd?'Ready':'In Progress'}</div>
+          <p class="label">Status</p>
+          <p style="font-size:14px;font-weight:700;color:${canWd?'#4ade80':'var(--orange)'};margin-top:2px">${canWd?'✓ Ready':'In Progress'}</p>
         </div>
       </div>
       <div class="prog-track" style="margin-top:12px">
@@ -909,51 +778,52 @@ function screenWithdraw() {
     </div>
 
     ${canWd ? `
-    <!-- WITHDRAWAL FORM -->
     <div class="section-title">Withdrawal Details</div>
     <div class="card card-glow">
-      <p class="label" style="margin-bottom:12px">Your Bank Information</p>
+      <p class="label" style="margin-bottom:14px;display:flex;align-items:center;gap:5px">
+        <i data-lucide="credit-card" style="width:11px;height:11px;color:var(--orange)"></i>
+        Your Bank Information
+      </p>
       <input class="field" id="wd-bankname" type="text" placeholder="Bank Name (e.g. GTBank)">
       <input class="field" id="wd-acctnum" type="tel" placeholder="Account Number">
       <input class="field" id="wd-acctname" type="text" placeholder="Account Name">
-      <div style="background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.15);border-radius:12px;padding:12px;margin:4px 0 12px;font-size:12px;color:var(--text-dim);line-height:1.6">
-        ✓ Payout of <strong style="color:var(--gold)">₦${t.payout.toLocaleString()}</strong> will be sent to the account above after admin approval.
+      <div style="background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.12);border-radius:12px;padding:12px;margin:4px 0 12px;font-size:12px;color:var(--dim);line-height:1.6;display:flex;gap:8px">
+        <i data-lucide="info" style="width:14px;height:14px;color:var(--gold);flex-shrink:0;margin-top:1px"></i>
+        <span>Payout of <strong style="color:var(--gold)">₦${t.payout.toLocaleString()}</strong> will be sent to the account above after admin approval.</span>
       </div>
       <button class="btn btn-gold" onclick="submitWithdrawal()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        <i data-lucide="send" style="width:15px;height:15px"></i>
         Request Withdrawal · ₦${t.payout.toLocaleString()}
       </button>
     </div>
     ` : `
-    <!-- LOCKED STATE -->
-    <div class="wd-locked" style="margin-top:8px">
-      <div class="lock-icon">🔒</div>
-      <p style="font-weight:800;font-size:16px;margin-bottom:6px">Withdrawal Locked</p>
-      <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px">
-        You need <strong style="color:var(--orange)">${9 - Math.min(user.referrals,9)} more referral${9-Math.min(user.referrals,9)!==1?'s':''}</strong> to unlock your payout of ₦${t.payout.toLocaleString()}
+    <div class="wd-locked" style="margin-top:6px">
+      <div style="width:56px;height:56px;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+        <i data-lucide="lock" style="width:24px;height:24px;color:var(--muted)"></i>
+      </div>
+      <p style="font-weight:800;font-size:17px;margin-bottom:6px">Withdrawal Locked</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:18px">
+        You need <strong style="color:var(--orange)">${9-Math.min(user.referrals,9)} more referral${9-Math.min(user.referrals,9)!==1?'s':''}</strong> to unlock your payout of ₦${t.payout.toLocaleString()}
       </p>
-      ${user.status !== 'active' ? `<p style="font-size:12px;color:#fbbf24;margin-bottom:12px">⚠️ You must also activate your tier first</p>` : ''}
-      <button class="btn btn-gold" onclick="copyRef()">
-        Share Referral Link
-      </button>
+      ${user.status !== 'active' ? `<p style="font-size:12px;color:#fbbf24;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px"><i data-lucide="alert-triangle" style="width:13px;height:13px"></i> You must activate your tier first</p>` : ''}
+      ${user.status === 'active' ? `<button class="btn btn-gold" onclick="copyRef()"><i data-lucide="share-2" style="width:15px;height:15px"></i>Share Referral Link</button>` : `<button class="btn btn-outline" onclick="navigate('deposit')"><i data-lucide="banknote" style="width:15px;height:15px"></i>Make Deposit First</button>`}
     </div>
     `}
 
-    <!-- REFERRAL PROGRESS DOTS -->
     <div class="section-title" style="margin-top:20px">Referral Progress</div>
     <div class="card">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px">
         ${Array.from({length:9},(_,i)=>`
-          <div style="background:${i<user.referrals?'linear-gradient(135deg,var(--orange),var(--gold))':'rgba(255,255,255,0.04)'};border:1px solid ${i<user.referrals?'transparent':'rgba(255,255,255,0.06)'};border-radius:12px;padding:10px;text-align:center">
-            <div style="font-size:18px;font-weight:900;color:${i<user.referrals?'#000':'var(--text-muted)'}">${i+1}</div>
-            <div style="font-size:9px;font-weight:700;letter-spacing:0.06em;color:${i<user.referrals?'rgba(0,0,0,0.6)':'var(--text-muted)'}">REF</div>
+          <div style="background:${i<user.referrals?'linear-gradient(135deg,var(--orange),var(--gold))':'rgba(255,255,255,0.03)'};border:1px solid ${i<user.referrals?'transparent':'rgba(255,255,255,0.05)'};border-radius:12px;padding:10px;text-align:center">
+            <div style="font-size:17px;font-weight:900;color:${i<user.referrals?'#000':'var(--muted)'}">${i+1}</div>
+            <div style="font-size:8px;font-weight:700;letter-spacing:0.08em;color:${i<user.referrals?'rgba(0,0,0,0.5)':'var(--muted)'}">REF</div>
           </div>
         `).join('')}
       </div>
-      <button class="btn btn-outline" onclick="copyRef()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        Copy Referral Link
-      </button>
+      ${user.status === 'active'
+        ? `<button class="btn btn-outline" onclick="copyRef()"><i data-lucide="copy" style="width:14px;height:14px"></i>Copy Referral Link</button>`
+        : `<button class="btn btn-locked" disabled><i data-lucide="lock" style="width:14px;height:14px"></i>Activate Tier to Share</button>`
+      }
     </div>
     <div style="height:80px"></div>
   </div>`;
@@ -962,50 +832,62 @@ function screenWithdraw() {
 function screenReferrals() {
   const t = TIERS.find(x=>x.id===user.tier) || TIERS[0];
   const ref = window.location.origin + window.location.pathname + '?ref=' + user.phone;
+  const isActive = isTierActive();
 
   return `
   <div class="screen">
-    <div style="padding:0 0 8px">
+    <div style="margin-bottom:18px">
       <div class="screen-title">Referrals</div>
-      <p style="font-size:13px;color:var(--text-muted);margin-top:4px">Invite 9 friends to unlock your payout</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:3px">Invite 9 friends to unlock your payout</p>
     </div>
 
-    <div class="balance-card" style="margin-top:8px">
-      <div class="label" style="color:rgba(255,215,0,0.6);margin-bottom:6px">Progress</div>
-      <div style="font-size:40px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${user.referrals}<span style="font-size:22px"> / 9</span></div>
-      <div class="prog-track" style="margin-top:12px">
+    <!-- PROGRESS -->
+    <div class="balance-card" style="margin-top:4px">
+      <p class="label" style="color:rgba(255,215,0,0.55);margin-bottom:6px">Progress</p>
+      <div style="font-family:'Fraunces',serif;font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-2px;line-height:1">${user.referrals}<span style="font-size:22px"> / 9</span></div>
+      <div class="prog-track" style="margin-top:14px">
         <div class="prog-fill" style="width:${Math.min((user.referrals/9)*100,100)}%"></div>
       </div>
-      <div style="margin-top:10px;font-size:12px;color:rgba(255,215,0,0.5)">${9-Math.min(user.referrals,9)} more to unlock ₦${t.payout.toLocaleString()}</div>
+      <p style="margin-top:10px;font-size:12px;color:rgba(255,215,0,0.45)">${9-Math.min(user.referrals,9)} more to unlock ₦${t.payout.toLocaleString()}</p>
     </div>
 
+    <!-- REFERRAL LINK CARD — LOCKED if not active -->
     <div class="section-title">Your Referral Link</div>
-    <div class="card">
-      <div style="background:var(--surface2);border-radius:12px;padding:12px;margin-bottom:12px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);word-break:break-all;line-height:1.6">${ref}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button class="btn btn-gold" onclick="copyRef()">Copy Link</button>
-        <button class="btn btn-outline" onclick="shareRef()">Share</button>
+    <div class="card" style="position:relative">
+      ${!isActive ? `
+      <div class="ref-locked-overlay">
+        <div style="width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center">
+          <i data-lucide="lock" style="width:22px;height:22px;color:var(--muted)"></i>
+        </div>
+        <p style="font-size:13px;font-weight:700;color:#fff;text-align:center;max-width:200px;line-height:1.5">Sharing is locked until you activate your tier</p>
+        <button class="btn btn-gold" style="width:auto;padding:10px 20px;font-size:12px;margin-top:4px" onclick="navigate('deposit')">
+          <i data-lucide="banknote" style="width:14px;height:14px"></i>
+          Activate Tier
+        </button>
       </div>
+      ` : ''}
+      <p style="font-size:11px;color:var(--muted);margin-bottom:6px">Your unique link</p>
+      <div style="background:var(--surface2);border-radius:12px;padding:12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);word-break:break-all;line-height:1.7;border:1px solid rgba(255,255,255,0.04)">${ref}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn btn-gold" onclick="copyRef()" ${!isActive?'disabled':''}>
+          <i data-lucide="copy" style="width:14px;height:14px"></i>
+          Copy Link
+        </button>
+        <button class="btn btn-outline" onclick="shareRef()" ${!isActive?'disabled':''}>
+          <i data-lucide="share-2" style="width:14px;height:14px"></i>
+          Share
+        </button>
+      </div>
+      ${!isActive ? `<p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Pay ₦${t.cost.toLocaleString()} deposit to unlock sharing</p>` : ''}
     </div>
 
     <div class="section-title">How Referrals Work</div>
     <div class="card" style="margin-bottom:80px">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-text">Share your unique referral link with friends</div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-text">They sign up and <strong>activate their Tier 1</strong> by paying ₦800</div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-text">Your referral count increases by 1 after admin confirms their payment</div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-text">At <strong>9 referrals</strong>, unlock your payout of ₦${t.payout.toLocaleString()}</div>
-      </div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Activate your tier by making a deposit</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Share your unique referral link with friends</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">They sign up and <strong>activate Tier 1</strong> by paying ₦800</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Your referral count increases after admin confirms their payment</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">At <strong>9 referrals</strong>, unlock your payout of ₦${t.payout.toLocaleString()}</div></div>
     </div>
   </div>`;
 }
@@ -1014,15 +896,15 @@ function screenProfile() {
   const t = TIERS.find(x=>x.id===user.tier) || TIERS[0];
   return `
   <div class="screen">
-    <div style="padding:0 0 8px">
+    <div style="margin-bottom:18px">
       <div class="screen-title">Profile</div>
     </div>
 
     <!-- AVATAR CARD -->
-    <div class="card card-glow" style="text-align:center;padding:28px 20px">
+    <div class="card card-glow" style="text-align:center;padding:28px 20px;margin-bottom:14px">
       <div class="avatar" style="width:64px;height:64px;font-size:26px;margin:0 auto 12px">${(user.name||'?')[0].toUpperCase()}</div>
       <div style="font-size:20px;font-weight:800">${user.name}</div>
-      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text-muted);margin-top:4px">${user.phone}</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-top:4px">${user.phone}</div>
       <div style="margin-top:10px">
         ${user.status==='active'?'<span class="badge badge-active">Active</span>':''}
         ${user.status==='pending_approval'?'<span class="badge badge-pending">Pending</span>':''}
@@ -1032,22 +914,10 @@ function screenProfile() {
 
     <!-- STATS -->
     <div class="stat-grid">
-      <div class="stat-box">
-        <div class="stat-val">Tier ${user.tier}</div>
-        <div class="stat-label">Current Tier</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val">${user.referrals}</div>
-        <div class="stat-label">Total Refs</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val">₦${t.cost.toLocaleString()}</div>
-        <div class="stat-label">Invested</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val">₦${t.payout.toLocaleString()}</div>
-        <div class="stat-label">Potential</div>
-      </div>
+      <div class="stat-box"><div class="stat-val">Tier ${user.tier}</div><div class="stat-label">Current Tier</div></div>
+      <div class="stat-box"><div class="stat-val">${user.referrals}</div><div class="stat-label">Total Refs</div></div>
+      <div class="stat-box"><div class="stat-val">₦${t.cost.toLocaleString()}</div><div class="stat-label">Invested</div></div>
+      <div class="stat-box"><div class="stat-val">₦${t.payout.toLocaleString()}</div><div class="stat-label">Potential</div></div>
     </div>
 
     <!-- DETAILS -->
@@ -1060,19 +930,19 @@ function screenProfile() {
         ['Referred By', user.referredBy || 'Direct Join'],
       ].map(([k,v])=>`
         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">
-          <span style="font-size:12px;color:var(--text-muted);font-weight:600">${k}</span>
-          <span style="font-size:13px;font-weight:700;font-family:'DM Mono',monospace">${v}</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:600">${k}</span>
+          <span style="font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace">${v}</span>
         </div>
       `).join('')}
     </div>
 
     <!-- ACTIONS -->
     <button class="btn btn-outline" style="margin-bottom:10px" onclick="syncUser()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+      <i data-lucide="refresh-cw" style="width:14px;height:14px"></i>
       Sync Account
     </button>
     <button class="btn btn-danger" style="margin-bottom:80px" onclick="logout()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <i data-lucide="log-out" style="width:14px;height:14px"></i>
       Logout
     </button>
   </div>`;
@@ -1081,14 +951,20 @@ function screenProfile() {
 function screenAdmin() {
   return `
   <div class="screen">
-    <div style="padding:0 0 8px">
-      <div class="screen-title" style="color:#f87171">Admin Panel</div>
-      <p style="font-size:13px;color:var(--text-muted);margin-top:4px">Platform management</p>
+    <div style="margin-bottom:18px">
+      <div class="screen-title" style="-webkit-text-fill-color:#f87171;background:none;color:#f87171">Admin Panel</div>
+      <p style="font-size:13px;color:var(--muted);margin-top:3px">Platform management</p>
     </div>
     <div class="card">
-      <p class="label" style="margin-bottom:12px">Admin Access</p>
+      <p class="label" style="margin-bottom:12px;display:flex;align-items:center;gap:5px">
+        <i data-lucide="shield" style="width:11px;height:11px;color:#f87171"></i>
+        Admin Access
+      </p>
       <input class="field" id="admin-pass" type="password" placeholder="Admin Password">
-      <button class="btn btn-gold" onclick="loadAdmin()">Load Dashboard</button>
+      <button class="btn btn-gold" onclick="loadAdmin()">
+        <i data-lucide="layout-dashboard" style="width:15px;height:15px"></i>
+        Load Dashboard
+      </button>
     </div>
     <div id="admin-content"></div>
     <div style="height:80px"></div>
@@ -1100,13 +976,10 @@ function screenAdmin() {
 // ============================================================
 async function api(payload) {
   try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
+    const res = await fetch(API_URL, { method:'POST', body:JSON.stringify(payload) });
     return await res.json();
   } catch(e) {
-    return { success: false, error: 'Connection error. Check your internet.' };
+    return { success:false, error:'Connection error. Check your internet.' };
   }
 }
 
@@ -1118,7 +991,7 @@ async function doLogin() {
   const password = document.getElementById('l-pass').value;
   if (!phone || !password) return toast('Enter phone and password', 'error');
   document.querySelector('#app .btn').disabled = true;
-  const res = await api({ action: 'login', data: { phone, password } });
+  const res = await api({ action:'login', data:{ phone, password } });
   if (res.success) {
     user = res.data;
     localStorage.setItem('ff_user', JSON.stringify(user));
@@ -1139,9 +1012,9 @@ async function doSignup() {
   if (!name || !phone || !password) return toast('Fill all required fields', 'error');
   const btn = document.querySelector('#app .btn-gold');
   if(btn) btn.disabled = true;
-  const res = await api({ action: 'signup', data: { name, phone, password, referredBy } });
+  const res = await api({ action:'signup', data:{ name, phone, password, referredBy } });
   if (res.success) {
-    localStorage.removeItem('ff_temp_ref');
+    localStorage.removeItem(FF_REF_KEY);
     toast('Account created! Please login', 'success');
     render('login');
   } else {
@@ -1155,27 +1028,27 @@ async function doSignup() {
 // ============================================================
 async function confirmPaid(amount) {
   const btn = document.querySelector('#app .btn-gold');
-  if(btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
-  const res = await api({ action: 'submit_deposit', phone: user.phone, amount });
+  if(btn) { btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:18px;height:18px;margin:0;border-width:2px"></div> Submitting...'; }
+  const res = await api({ action:'submit_deposit', phone:user.phone, amount });
   if (res.success) {
-    user = res.data;
-    localStorage.setItem('ff_user', JSON.stringify(user));
+    user = res.data; localStorage.setItem('ff_user', JSON.stringify(user));
     toast('Payment submitted! Awaiting admin verification.', 'success');
     render('deposit');
   } else {
     toast(res.error || 'Failed to submit', 'error');
-    if(btn) { btn.disabled = false; btn.textContent = 'I Have Paid'; }
+    if(btn) { btn.disabled = false; btn.innerHTML = '<i data-lucide="check" style="width:16px;height:16px"></i> I Have Paid — ₦'+amount.toLocaleString(); lucide.createIcons(); }
   }
 }
 
 function copyAcct() {
-  navigator.clipboard.writeText(BANK.account).then(()=>toast('Account number copied!', 'success')).catch(()=>{
-    const el = document.createElement('textarea');
-    el.value = BANK.account;
-    document.body.appendChild(el); el.select(); document.execCommand('copy');
-    document.body.removeChild(el);
-    toast('Account number copied!', 'success');
-  });
+  navigator.clipboard.writeText(BANK.account)
+    .then(()=>toast('Account number copied!', 'success'))
+    .catch(()=>{
+      const el = document.createElement('textarea');
+      el.value = BANK.account; document.body.appendChild(el); el.select();
+      document.execCommand('copy'); document.body.removeChild(el);
+      toast('Account number copied!', 'success');
+    });
 }
 
 // ============================================================
@@ -1189,14 +1062,9 @@ async function submitWithdrawal() {
   if (acctNum.length < 10) return toast('Enter a valid account number', 'error');
   const btn = document.querySelector('#app .btn-gold');
   if(btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
-  const res = await api({
-    action: 'request_withdrawal',
-    phone: user.phone,
-    bankDetails: { bankName, acctNum, acctName }
-  });
+  const res = await api({ action:'request_withdrawal', phone:user.phone, bankDetails:{ bankName, acctNum, acctName } });
   if (res.success) {
-    user = res.data;
-    localStorage.setItem('ff_user', JSON.stringify(user));
+    user = res.data; localStorage.setItem('ff_user', JSON.stringify(user));
     toast('Withdrawal request sent! Admin will process within 24hrs.', 'success');
     render('withdraw');
   } else {
@@ -1206,24 +1074,28 @@ async function submitWithdrawal() {
 }
 
 // ============================================================
-//  REFERRAL ACTIONS
+//  REFERRAL ACTIONS — locked until user.status === 'active'
 // ============================================================
 function copyRef() {
+  if (!isTierActive()) { toast('Activate your tier first to share your referral link', 'error'); return; }
   const ref = window.location.origin + window.location.pathname + '?ref=' + user.phone;
   const msg = `Join FlutterFlow and multiply your wealth! I'm already earning.\n\nUse my referral link: ${ref}`;
-  navigator.clipboard.writeText(msg).then(()=>toast('Referral link copied!', 'success')).catch(()=>{
-    const el = document.createElement('textarea');
-    el.value = msg; document.body.appendChild(el); el.select();
-    document.execCommand('copy'); document.body.removeChild(el);
-    toast('Referral link copied!', 'success');
-  });
+  navigator.clipboard.writeText(msg)
+    .then(()=>toast('Referral link copied!', 'success'))
+    .catch(()=>{
+      const el = document.createElement('textarea');
+      el.value = msg; document.body.appendChild(el); el.select();
+      document.execCommand('copy'); document.body.removeChild(el);
+      toast('Referral link copied!', 'success');
+    });
 }
 
 function shareRef() {
+  if (!isTierActive()) { toast('Activate your tier first to share your referral link', 'error'); return; }
   const ref = window.location.origin + window.location.pathname + '?ref=' + user.phone;
   const msg = `Join FlutterFlow and multiply your wealth! Use my referral link: ${ref}`;
   if (navigator.share) {
-    navigator.share({ title: 'FlutterFlow', text: msg, url: ref }).catch(()=>{});
+    navigator.share({ title:'FlutterFlow', text:msg, url:ref }).catch(()=>{});
   } else {
     copyRef();
   }
@@ -1234,22 +1106,16 @@ function shareRef() {
 // ============================================================
 async function syncUser() {
   toast('Syncing...');
-  const res = await api({ action: 'sync', phone: user.phone });
+  const res = await api({ action:'sync', phone:user.phone });
   if (res.success) {
-    user = res.data;
-    localStorage.setItem('ff_user', JSON.stringify(user));
-    toast('Account synced!', 'success');
-    render(currentScreen);
-  } else {
-    toast(res.error || 'Sync failed', 'error');
-  }
+    user = res.data; localStorage.setItem('ff_user', JSON.stringify(user));
+    toast('Account synced!', 'success'); render(currentScreen);
+  } else { toast(res.error || 'Sync failed', 'error'); }
 }
 
 function logout() {
   localStorage.removeItem('ff_user');
-  user = null;
-  render('login');
-  toast('Logged out');
+  user = null; render('login'); toast('Logged out');
 }
 
 // ============================================================
@@ -1259,15 +1125,14 @@ async function loadAdmin() {
   const pass = document.getElementById('admin-pass').value;
   const content = document.getElementById('admin-content');
   content.innerHTML = '<div class="spinner"></div>';
-  const res = await api({ action: 'admin_get_all', password: pass });
+  const res = await api({ action:'admin_get_all', password:pass });
   if (!res.success) { toast(res.error, 'error'); content.innerHTML = ''; return; }
 
   const users = Object.values(res.data.users || {});
-  const logs = res.data.logs || [];
-
+  const logs  = res.data.logs || [];
   const pending = users.filter(u=>u.status==='pending_approval');
   const active  = users.filter(u=>u.status==='active');
-  const wd_ready = users.filter(u=>u.referrals>=9 && u.status==='active');
+  const wd_ready= users.filter(u=>u.referrals>=9 && u.status==='active');
 
   content.innerHTML = `
     <div class="stat-grid">
@@ -1276,55 +1141,38 @@ async function loadAdmin() {
       <div class="stat-box"><div class="stat-val">${pending.length}</div><div class="stat-label">Pending</div></div>
       <div class="stat-box"><div class="stat-val">${wd_ready.length}</div><div class="stat-label">Wd Ready</div></div>
     </div>
-
-    ${pending.length > 0 ? `
-    <div class="section-title" style="color:#fbbf24">Pending Deposits (${pending.length})</div>
-    ${pending.map(u=>adminUserCard(u,'pending',pass)).join('')}` : ''}
-
-    ${wd_ready.length > 0 ? `
-    <div class="section-title" style="color:#4ade80">Withdrawal Ready (${wd_ready.length})</div>
-    ${wd_ready.map(u=>adminUserCard(u,'wd_ready',pass)).join('')}` : ''}
-
+    ${pending.length>0?`<div class="section-title" style="color:#fbbf24">Pending Deposits (${pending.length})</div>${pending.map(u=>adminUserCard(u,'pending',pass)).join('')}`:''}
+    ${wd_ready.length>0?`<div class="section-title" style="color:#4ade80">Withdrawal Ready (${wd_ready.length})</div>${wd_ready.map(u=>adminUserCard(u,'wd_ready',pass)).join('')}`:''}
     <div class="section-title">All Users</div>
     ${users.map(u=>adminUserCard(u,'info',pass)).join('')}
-
-    ${logs.length > 0 ? `
-    <div class="section-title">Recent Logs</div>
-    <div class="card" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);line-height:2;margin-bottom:8px">
-      ${logs.slice(-10).reverse().map(l=>`<div style="border-bottom:1px solid var(--border);padding:4px 0">[${l.type}] ${l.phone} · ₦${(l.amount||0).toLocaleString()} · ${new Date(l.date).toLocaleDateString()}</div>`).join('')}
-    </div>` : ''}
-    <div style="height:80px"></div>
-  `;
+    ${logs.length>0?`<div class="section-title">Recent Logs</div><div class="card" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);line-height:2">${logs.slice(-10).reverse().map(l=>`<div style="border-bottom:1px solid var(--border);padding:4px 0">[${l.type}] ${l.phone} · ₦${(l.amount||0).toLocaleString()} · ${new Date(l.date).toLocaleDateString()}</div>`).join('')}</div>`:''}
+    <div style="height:80px"></div>`;
 }
 
 function adminUserCard(u, mode, pass) {
-  const cls = u.status==='pending_approval'?'pending':u.status==='active'?'active':'';
+  const cls = u.status==='pending_approval'?'pending':u.status==='active'?'active-status':'';
   return `
   <div class="admin-card ${cls}" id="ac-${u.phone.replace(/\W/g,'')}">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <div>
         <div style="font-weight:700">${u.name}</div>
-        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted)">${u.phone}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">${u.phone}</div>
       </div>
       <span class="badge ${u.status==='active'?'badge-done':u.status==='pending_approval'?'badge-pending':'badge-locked'}">${u.status}</span>
     </div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Tier ${u.tier} · ${u.referrals}/9 refs${u.referredBy?' · Ref by '+u.referredBy:''}</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Tier ${u.tier} · ${u.referrals}/9 refs${u.referredBy?' · Ref by '+u.referredBy:''}</div>
     ${u.withdrawalDetails?`<div style="font-size:11px;color:var(--gold);margin-bottom:8px">💰 WD: ${u.withdrawalDetails.bankName} · ${u.withdrawalDetails.acctNum} · ${u.withdrawalDetails.acctName}</div>`:''}
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      ${u.status==='pending_approval'?`<button onclick="adminAct('${u.phone}','approve_deposit','${pass}')" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#4ade80;font-size:11px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif">✓ Approve Deposit</button>`:''}
-      ${u.referrals>=9&&u.status==='active'?`<button onclick="adminAct('${u.phone}','approve_withdrawal','${pass}')" style="background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);color:#60a5fa;font-size:11px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif">↑ Approve Withdrawal</button>`:''}
+      ${u.status==='pending_approval'?`<button onclick="adminAct('${u.phone}','approve_deposit','${pass}')" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);color:#4ade80;font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">✓ Approve Deposit</button>`:''}
+      ${u.referrals>=9&&u.status==='active'?`<button onclick="adminAct('${u.phone}','approve_withdrawal','${pass}')" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);color:#60a5fa;font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">↑ Approve Withdrawal</button>`:''}
     </div>
   </div>`;
 }
 
 async function adminAct(targetPhone, action, pass) {
-  const res = await api({ action: 'admin_'+action, targetPhone, password: pass });
-  if (res.success) {
-    toast('Done!', 'success');
-    loadAdmin();
-  } else {
-    toast(res.error, 'error');
-  }
+  const res = await api({ action:'admin_'+action, targetPhone, password:pass });
+  if (res.success) { toast('Done!', 'success'); loadAdmin(); }
+  else toast(res.error, 'error');
 }
 
 // ============================================================
@@ -1343,12 +1191,16 @@ function toast(msg, type='') {
 //  INIT
 // ============================================================
 window.addEventListener('DOMContentLoaded', ()=>{
+  // ── Standardized referral ingestion ──
   const urlParams = new URLSearchParams(window.location.search);
   const ref = urlParams.get('ref');
-  if (ref) localStorage.setItem('ff_temp_ref', ref);
+  if (ref) {
+    // URL param is authoritative — overwrite stored value
+    localStorage.setItem(FF_REF_KEY, ref);
+  }
 
   if (window.location.hash === '#admin') {
-    if (!user) { render('login'); } else { render('admin'); }
+    render(!user ? 'login' : 'admin');
   } else if (user) {
     render('dashboard');
   } else {
@@ -1362,7 +1214,6 @@ window.addEventListener('hashchange', ()=>{
   else render('login');
 });
 
-// Keyboard: Enter submits
 document.addEventListener('keydown', e=>{
   if (e.key !== 'Enter') return;
   if (currentScreen === 'login') doLogin();
